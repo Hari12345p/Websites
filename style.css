@@ -1,0 +1,219 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#ff4d6d,#ff8fa3,#cdb4db,#8ec5fc);
+    background-size:400% 400%;
+    animation:bg 12s infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    position:relative;
+    z-index:2;
+    width:500px;
+    max-width:90%;
+    padding:40px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.12);
+    
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.15);
+
+    color:#ece4e4;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+
+    overflow:hidden;
+    
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:52px;
+    margin-bottom:20px;
+    color:#faf7f7;
+    text-shadow:0 2px 10px rgba(255,255,255,.2);
+}
+
+#typing{
+    font-size:30px;
+    margin:20px 0;
+    color:#e40b0b;
+    text-shadow:none;
+}
+
+.card p{
+    font-size:18px;
+    line-height:30px;
+    margin-top:15px;
+}
+
+button{
+    margin-top:25px;
+    padding:14px 30px;
+    border:none;
+    border-radius:40px;
+    background:#fff;
+    color:#ff4d6d;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#ff4d6d;
+    color:#fff;
+}
+
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.6);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    opacity:0;
+    visibility:hidden;
+
+    z-index:9999;
+}
+
+.popup.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.popup-card{
+    width:380px;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+
+    color:#fff;
+
+    background:linear-gradient(
+        135deg,
+        #ff4d6d,
+        #ff6ec7,
+        #9b5cff,
+        #6a5cff,
+        #00c6ff
+    );
+
+    background-size:400% 400%;
+    animation:popupGradient 8s ease infinite;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+.hearts{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.hearts span{
+    position:absolute;
+    bottom:-40px;
+    font-size:24px;
+    animation:fly linear forwards;
+}
+
+@keyframes fly{
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+#stars{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:#fff;
+    border-radius:50%;
+    animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:.3;
+        transform:scale(.8);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.5);
+    }
+}
+/* Welcome Screen */
+
+.welcome-screen{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(-45deg,#ff4d6d,#ff8fa3,#cdb4db,#8ec5fc);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    transition:1s;
+}
+
+.welcome-screen h1{
+    color:white;
+    font-size:60px;
+}
+
+.welcome-screen p{
+    color:white;
+    margin-top:20px;
+    font-size:22px;
+}
+
+/* Add this below everything */
+
+.card::before,
+.card::after{
+    content:none !important;
+}
+@keyframes popupGradient{
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
+}
